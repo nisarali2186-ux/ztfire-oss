@@ -45,3 +45,5 @@ The request generator uses the probabilities and policy parameters recovered fro
 ## Security boundary
 
 No network calls, packet capture, firewall mutation, client-system access, or production integration is performed.
+
+[Back to Nisar Ali’s portfolio](https://github.com/nisarali2186-ux/nisarali2186-ux/blob/main/README.md#research)
