@@ -2,6 +2,10 @@
 
 **Status:** Independent reference prototype plus an independently reconstructed experiment based on the written methodology in the submitted M.Sc. thesis. This is not the original source archive and does not claim to reproduce the original numerical results.
 
+## Benchmark results
+
+[Compare four policies across 480,000 synthetic requests](evidence/README.md). Adding signature checks reduced the share of unauthorised requests allowed from 7.48% to 4.54%. The report includes the cost in processing time, the generator assumptions and commands to verify the results.
+
 ## Components
 
 - `ztfire/policy.py`: explainable default-deny policy reference engine.

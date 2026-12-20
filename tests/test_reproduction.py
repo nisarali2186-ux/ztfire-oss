@@ -27,8 +27,16 @@ def test_confusion_matrix_counts_all_samples():
 
 
 def test_microsegmentation_is_independent_of_identity():
-    row = generate_requests(100, 2024)[0]
-    assert microsegment(row) == microsegment(row)
+    from dataclasses import replace
+
+    base = generate_requests(1, 2024)[0]
+    for source, expected in (("corp", True), ("external", False)):
+        row = replace(base, source_zone=source, destination_zone="dmz",
+                      resource="portal", port=443, origin_internal=source == "corp",
+                      role="admin", token_valid=True, mfa=True)
+        assert microsegment(row) is expected
+        for change in ({"role": "guest"}, {"token_valid": False}, {"mfa": False}):
+            assert microsegment(replace(row, **change)) is expected
 
 
 def test_paired_t_statistic():
